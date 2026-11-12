@@ -3,6 +3,12 @@ import Hero from './sections/Hero';
 import Stats from './sections/Stats';
 import Community from './sections/Community';
 import Promos from './sections/Promos';
+import Experience from './sections/Experience';
+import Projects from './sections/Projects';
+import Stack from './sections/Stack';
+import Certifications from './sections/Certifications';
+import Journey from './sections/Journey';
+import GitHub from './sections/GitHub';
 
 export default function App() {
   return (
@@ -13,6 +19,12 @@ export default function App() {
         <Stats />
         <Community />
         <Promos />
+        <Experience />
+        <Projects />
+        <Stack />
+        <Certifications />
+        <Journey />
+        <GitHub />
       </main>
     </>
   );
