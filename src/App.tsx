@@ -9,6 +9,8 @@ import Stack from './sections/Stack';
 import Certifications from './sections/Certifications';
 import Journey from './sections/Journey';
 import GitHub from './sections/GitHub';
+import Contact from './sections/Contact';
+import Footer from './sections/Footer';
 
 export default function App() {
   return (
@@ -25,7 +27,9 @@ export default function App() {
         <Certifications />
         <Journey />
         <GitHub />
+        <Contact />
       </main>
+      <Footer />
     </>
   );
 }
