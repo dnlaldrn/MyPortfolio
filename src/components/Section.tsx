@@ -15,7 +15,7 @@ export default function Section({ id, title, count, delay, children }: Props) {
         <div className="mb-4 flex items-center gap-2">
           <h2 className="text-sm font-semibold">{title}</h2>
           {count !== undefined && (
-            <span className="rounded-md bg-neutral-100 px-1.5 py-0.5 text-xs font-medium text-neutral-500">
+            <span className="rounded-md bg-neutral-100 px-1.5 py-0.5 text-xs font-medium text-neutral-600">
               {String(count).padStart(2, '0')}
             </span>
           )}

@@ -4,7 +4,7 @@ import { profile } from '../data';
 import { buildMailto, type ContactFields } from '../lib';
 
 const input =
-  'mt-1 w-full rounded-lg border border-neutral-200 px-3 py-2 text-sm outline-none focus:border-neutral-900';
+  'mt-1 w-full rounded-lg border border-neutral-200 px-3 py-2 text-sm outline-hidden focus:border-neutral-900';
 
 export default function Contact() {
   const [fields, setFields] = useState<ContactFields>({
@@ -49,7 +49,10 @@ export default function Contact() {
         >
           Send
         </button>
-        <p className="text-neutral-500">Opens your email app with this message filled in.</p>
+        <p className="text-neutral-500">
+          Opens your email app with this message filled in. No email app? Write to{' '}
+          <span className="font-medium text-neutral-900 select-all">{profile.email}</span>.
+        </p>
       </form>
     </Section>
   );

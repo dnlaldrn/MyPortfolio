@@ -29,7 +29,6 @@ yarn-error.log
 .history/*
 
 # Miscellaneous
-/.angular/cache
 .sass-cache/
 /connect.lock
 /coverage
@@ -42,6 +41,3 @@ __screenshots__/
 .DS_Store
 Thumbs.db
 
-# Ignore actual local settings
-src/environments/environment.ts
-src/environments/environment.development.ts
