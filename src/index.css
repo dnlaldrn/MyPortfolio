@@ -1,0 +1,25 @@
+@import 'tailwindcss';
+
+body {
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  background-color: #fff;
+  color: var(--color-neutral-900);
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+/* No base opacity: 0, so sections stay visible when the animation is off. */
+.fade-in {
+  animation: fade-in 0.5s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fade-in {
+    animation: none;
+  }
+}
