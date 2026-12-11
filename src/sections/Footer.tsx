@@ -1,19 +1,12 @@
-import { profile, socials } from '../data';
-
 export default function Footer() {
   return (
-    <footer className="mt-8 border-t border-neutral-200 py-8 text-center text-sm text-neutral-500">
-      <div className="mb-4 flex justify-center gap-5">
-        {socials.map((s) => (
-          <a key={s.name} href={s.url} target="_blank" rel="noopener noreferrer" aria-label={s.name}>
-            <img src={s.icon} alt="" className="size-5 opacity-70 hover:opacity-100" />
-          </a>
-        ))}
-        <a href={`mailto:${profile.email}`} aria-label="Email">
-          <img src="/images/mail.png" alt="" className="size-5 opacity-70 hover:opacity-100" />
+    <footer className="mx-auto mt-14 flex max-w-3xl flex-wrap justify-between gap-3 px-4 sm:px-8">
+      <div className="flex w-full flex-wrap justify-between gap-3 border-t border-stone-200 pt-6 pb-10 text-[13px] text-stone-600">
+        <span>© 2026 Daniel Manjares</span>
+        <a href="#top" className="hover:text-stone-900">
+          Back to top ↑
         </a>
       </div>
-      © 2026 Daniel Manjares
     </footer>
   );
 }

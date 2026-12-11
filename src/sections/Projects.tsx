@@ -1,18 +1,26 @@
-import Section, { card, tag } from '../components/Section';
-import { clientProjects, personalProjects, type Project } from '../data';
+import Section, { card } from '../components/Section';
+import { personalProjects, type Project } from '../data';
+
+// Tile and badge colors per status tag.
+const tones: Record<string, { tile: string; badge: string }> = {
+  Live: { tile: 'bg-accent-soft text-accent', badge: 'bg-green-100 text-green-800' },
+  Beta: { tile: 'bg-green-50 text-green-700', badge: 'bg-amber-100 text-amber-800' },
+};
+const fallback = { tile: 'bg-stone-100 text-stone-600', badge: 'bg-stone-100 text-stone-700' };
 
 function ProjectCard({ p }: { p: Project }) {
+  const tone = tones[p.tag] ?? fallback;
   const body = (
     <>
-      <div className="grid aspect-video place-items-center rounded-t-xl bg-neutral-100 text-4xl font-bold text-neutral-300">
-        {p.name[0]}
+      <div className={`grid h-28 place-items-center rounded-t-2xl text-3xl font-bold ${tone.tile}`}>
+        {p.mark ?? p.name[0]}
       </div>
-      <div className="p-4">
+      <div className="flex flex-col gap-1.5 p-4">
         <div className="flex items-center justify-between gap-2">
-          <h3 className="font-semibold">{p.name}</h3>
-          <span className={tag}>{p.tag}</span>
+          <h3 className="text-[15px] font-semibold">{p.name}</h3>
+          <span className={`rounded-full px-2 py-0.5 text-xs font-semibold ${tone.badge}`}>{p.tag}</span>
         </div>
-        <p className="mt-1 text-sm text-neutral-600">{p.description}</p>
+        <p className="text-[13px] leading-relaxed text-stone-600">{p.description}</p>
       </div>
     </>
   );
@@ -26,25 +34,14 @@ function ProjectCard({ p }: { p: Project }) {
   );
 }
 
-function Grid({ items }: { items: Project[] }) {
-  return (
-    <div className="grid gap-4 sm:grid-cols-2">
-      {items.map((p) => (
-        <ProjectCard key={p.name} p={p} />
-      ))}
-    </div>
-  );
-}
-
 export default function Projects() {
   return (
-    <>
-      <Section id="projects" title="Client projects" count={clientProjects.length} delay={400}>
-        <Grid items={clientProjects} />
-      </Section>
-      <Section title="Personal projects" count={personalProjects.length} delay={480}>
-        <Grid items={personalProjects} />
-      </Section>
-    </>
+    <Section id="projects" title="Projects" delay={240}>
+      <div className="grid grid-cols-[repeat(auto-fill,minmax(220px,1fr))] gap-4">
+        {personalProjects.map((p) => (
+          <ProjectCard key={p.name} p={p} />
+        ))}
+      </div>
+    </Section>
   );
 }

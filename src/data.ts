@@ -2,7 +2,7 @@
 
 export const profile = {
   name: 'Daniel Aldreen Manjares',
-  title: 'Frontend Developer',
+  title: 'Software Developer',
   location: 'Batangas, Philippines · GMT+8',
   bio: 'I am a Front-End Developer with experience building responsive and user-friendly web applications from front end to back end. I work with modern technologies such as React, Tailwind CSS, Node.js, and Supabase to develop scalable and efficient systems. I enjoy solving problems, optimizing performance, and continuously learning new tools to improve my craft. I am passionate about creating clean, maintainable code and delivering meaningful digital solutions.',
   avatar: '/images/profile.jpg',
@@ -14,24 +14,27 @@ export const profile = {
   startedCoding: 2024,
 };
 
-export type Social = { name: string; icon: string; url: string; followers: string };
+export type Social = { name: string; icon: string; url: string; handle: string; followers: string };
 export const socials: Social[] = [
   {
     name: 'LinkedIn',
     icon: '/images/linkedin.png',
     url: 'https://www.linkedin.com/in/daniel-aldreen-manjares-85749933a/',
+    handle: 'Daniel Aldreen Manjares',
     followers: '500+', // MOCK
   },
   {
     name: 'TikTok',
     icon: '/images/tik-tok.png',
     url: 'https://www.tiktok.com/@danielmanjares_on_ig',
+    handle: '@danielmanjares_on_ig',
     followers: '1.2k', // MOCK
   },
   {
     name: 'GitHub',
     icon: '/images/github.png',
     url: 'https://github.com/dnlaldrn',
+    handle: '@dnlaldrn',
     followers: '40', // MOCK
   },
 ];
@@ -47,6 +50,16 @@ export const promos: Promo[] = [
     cta: 'Send email',
   }, // MOCK
 ];
+
+// Pinned under the stats row. Replace the [bracketed] placeholders before deploying.
+export const startup = {
+  name: 'LARP Studios',
+  initials: 'LS',
+  description: '[One line on what LARP Studios builds and who it is for]', // TODO
+  role: '[Your role]', // TODO
+  since: '[Year founded]', // TODO
+  url: '', // TODO: link to the studio's site; the card is not clickable while this is empty
+};
 
 export type Job = { role: string; org: string; period: string; bullets: string[] };
 export const experience: Job[] = [
@@ -83,12 +96,12 @@ export const experience: Job[] = [
 ];
 
 export const organizations: string[] = [
-  'Association of Commited Computer Science Students - ACCESS',
+  'Association of Committed Computer Science Students - ACCESS',
   'Student Coders Innovative Programming Techniques - SCRIPT',
   'ASTRA Developers',
 ];
 
-export type Project = { name: string; description: string; tag: string; url?: string };
+export type Project = { name: string; description: string; tag: string; url?: string; mark?: string };
 export const clientProjects: Project[] = [
   {
     name: 'Clinic Booking Site',
@@ -104,21 +117,24 @@ export const clientProjects: Project[] = [
 export const personalProjects: Project[] = [
   {
     name: 'SDO-Website',
+    mark: 'SDO',
     description:
-      'A prototype web-based school platform designed to explore how students can access academic resources, announcements, and essential information in a centralized system.',
+      'A school platform prototype that puts resources, announcements and key info in one place.',
     tag: 'Live',
     url: 'https://sdo-alangilan.vercel.app',
   },
   {
     name: 'GreenQuest',
+    mark: 'GQ',
     description:
-      'A web platform where users upload videos of eco-friendly actions (planting trees, cleaning beaches, recycling, etc.), an AI validates the action, awards points, and users can redeem those points for real rewards.',
+      'Upload eco-friendly actions, let AI verify them, earn points and redeem real rewards.',
     tag: 'Beta',
     url: 'https://greenquest-ph.vercel.app/',
   },
   {
     name: 'Stanza',
-    description: 'An ongoing web-based dorm listing app for Batangas City',
+    mark: 'St',
+    description: 'A web-based dorm listing app for Batangas City, in progress.',
     tag: 'Soon',
   },
 ];
@@ -129,12 +145,8 @@ export const stack: Record<string, string[]> = {
   Tools: ['Git', 'GitHub', 'Prettier', 'Vercel', 'Figma'],
 };
 
-export type Cert = { name: string; image: string };
-export const certifications: Cert[] = [
-  { name: 'Responsive Web Design', image: '/images/certifications/cert1.png' },
-  { name: 'Angular Basics', image: '/images/certifications/cert2.png' },
-  { name: 'Introduction to MEAN Stack', image: '/images/certifications/cert3.png' },
-];
+// Add one line per achievement. The section shows a placeholder while this is empty.
+export const achievements: string[] = [];
 
 // TikTok video IDs for Day1..Day16, in order.
 const journeyVideoIds = [
@@ -150,6 +162,7 @@ export const journey: JourneyItem[] = journeyVideoIds.map((id, i) => ({
 }));
 
 export const github = {
+  username: 'dnlaldrn',
   url: 'https://github.com/dnlaldrn',
   contributions: 312, // MOCK
 };
