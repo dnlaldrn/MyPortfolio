@@ -1,61 +1,32 @@
-import { useState } from 'react';
-import Section from '../components/Section';
-import { experience, organizations, type Job } from '../data';
-
-const SHOWN = 2;
-
-function JobItem({ job, first }: { job: Job; first: boolean }) {
-  const [open, setOpen] = useState(false);
-  const hidden = job.bullets.length - SHOWN;
-  const bullets = open ? job.bullets : job.bullets.slice(0, SHOWN);
-
-  return (
-    <li className="relative pb-6 pl-6 last:pb-1">
-      <span
-        aria-hidden="true"
-        className={`absolute top-1.5 -left-[7px] size-3 rounded-full border-2 border-stone-50 ${first ? 'bg-accent' : 'bg-stone-400'}`}
-      />
-      <div className="flex flex-wrap items-baseline justify-between gap-x-4">
-        <p className="font-semibold">
-          {job.role} <span className="font-normal text-stone-600">· {job.org}</span>
-        </p>
-        <p className="text-[13px] text-stone-600">{job.period}</p>
-      </div>
-      <ul className="mt-1.5 list-disc space-y-1 pl-5 text-sm leading-relaxed text-stone-700">
-        {bullets.map((b) => (
-          <li key={b}>{b}</li>
-        ))}
-      </ul>
-      {hidden > 0 && (
-        <button
-          type="button"
-          aria-expanded={open}
-          onClick={() => setOpen(!open)}
-          className="mt-1 pl-5 text-sm font-medium text-stone-600 hover:text-stone-900"
-        >
-          {open ? 'Show less' : `+${hidden} more`}
-        </button>
-      )}
-    </li>
-  );
-}
+import Section, { ArrowUpRight } from '../components/Section';
+import { experience } from '../data';
 
 export default function Experience() {
   return (
-    <Section id="experience" title="Experience" delay={160}>
-      <ul className="ml-1.5 border-l-2 border-stone-200">
-        {experience.map((job, i) => (
-          <JobItem key={job.role} job={job} first={i === 0} />
+    <Section
+      id="experience"
+      title="Experience"
+      delay={160}
+      aside={
+        <a href="/experience" className="inline-flex items-center gap-1 text-[13px] font-semibold text-accent underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+          Full experience <ArrowUpRight />
+        </a>
+      }
+    >
+      <div role="table" aria-label="Experience summary" className="grid grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)_minmax(4.5rem,0.85fr)] overflow-hidden rounded-xl sm:grid-cols-[1fr_1.2fr_8rem]">
+        <div role="row" className="col-span-full grid grid-cols-subgrid gap-3 bg-neutral-100 px-4 py-2.5 text-xs font-semibold uppercase tracking-wide text-neutral-600 sm:gap-5 sm:px-5">
+          <span role="columnheader">Role</span>
+          <span role="columnheader">Company</span>
+          <span role="columnheader" className="text-right">Year</span>
+        </div>
+        {experience.map((job) => (
+          <div role="row" key={job.role} className="col-span-full grid grid-cols-subgrid items-start gap-3 px-4 py-4 text-[13px] odd:bg-neutral-50 sm:gap-5 sm:px-5">
+            <span role="cell" className="font-semibold text-neutral-900">{job.role}</span>
+            <span role="cell" className="text-neutral-700 [overflow-wrap:anywhere]">{job.org}</span>
+            <span role="cell" className="text-right tabular-nums text-neutral-600">{job.period}</span>
+          </div>
         ))}
-      </ul>
-      <h3 className="mt-8 text-sm font-semibold">Organizations</h3>
-      <ul className="mt-2.5 flex flex-wrap gap-2">
-        {organizations.map((o) => (
-          <li key={o} className="rounded-full border border-stone-200 bg-white px-3 py-1.5 text-[13px] text-stone-700">
-            {o}
-          </li>
-        ))}
-      </ul>
+      </div>
     </Section>
   );
 }

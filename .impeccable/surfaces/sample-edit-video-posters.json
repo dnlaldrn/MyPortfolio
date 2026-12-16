@@ -1,0 +1,38 @@
+[
+  {
+    "source": "clippass-demo-v6.mp4",
+    "poster": "clippass-demo.jpg",
+    "time": 12,
+    "duration": 119.616,
+    "width": 1920,
+    "height": 1080,
+    "method": "Unaltered frame extracted from the user-supplied video using browser canvas; resized to at most 960px wide."
+  },
+  {
+    "source": "Group 2 - Ready to Eat, Uncertain to Nourish (v2).mp4",
+    "poster": "ready-to-eat.jpg",
+    "time": 5,
+    "duration": 1021.698372,
+    "width": 1920,
+    "height": 1080,
+    "method": "Unaltered frame extracted from the user-supplied video using browser canvas; resized to at most 960px wide."
+  },
+  {
+    "source": "Larp Studios - launch film v3.mp4",
+    "poster": "larp-studios.jpg",
+    "time": 16,
+    "duration": 52,
+    "width": 1920,
+    "height": 1080,
+    "method": "Unaltered frame extracted from the user-supplied video using browser canvas; resized to at most 960px wide."
+  },
+  {
+    "source": "shiftly-ph-update.mp4",
+    "poster": "shiftly-ph.jpg",
+    "time": 5,
+    "duration": 29.952,
+    "width": 1080,
+    "height": 1920,
+    "method": "Unaltered frame extracted from the user-supplied video using browser canvas; resized to at most 960px wide."
+  }
+]

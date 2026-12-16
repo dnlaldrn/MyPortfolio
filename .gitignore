@@ -6,6 +6,9 @@
 /out-tsc
 /bazel-out
 
+# Sample videos are hosted on Google Drive. Keep local originals out of Git.
+/public/Sample Edits/*.mp4
+
 # Node
 /node_modules
 npm-debug.log

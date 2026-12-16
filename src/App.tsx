@@ -1,17 +1,30 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import Nav from './sections/Nav';
 import Hero from './sections/Hero';
 import Stats from './sections/Stats';
 import Experience from './sections/Experience';
 import Projects from './sections/Projects';
+import SampleEditVideos from './sections/SampleEditVideos';
 import Stack from './sections/Stack';
 import GitHub from './sections/GitHub';
-import Socials from './sections/Socials';
-import Journey from './sections/Journey';
-import Contact from './sections/Contact';
 import Footer from './sections/Footer';
+import ExperiencePage from './pages/ExperiencePage';
+import ProjectsPage from './pages/ProjectsPage';
+import VideosPage from './pages/VideosPage';
+import KnowMeMorePage from './pages/KnowMeMorePage';
+import StackAndToolsPage from './pages/StackAndToolsPage';
+import ProjectPage from './pages/ProjectPage';
+import { projects } from './data';
 
 const NAV_KEY = 'nav-open';
+
+const pages: Record<string, () => ReactNode> = {
+  '/experience': ExperiencePage,
+  '/projects': ProjectsPage,
+  '/videos': VideosPage,
+  '/knowmemore': KnowMeMorePage,
+  '/stackandtools': StackAndToolsPage,
+};
 
 function readNavOpen() {
   try {
@@ -23,6 +36,11 @@ function readNavOpen() {
 
 export default function App() {
   const [navOpen, setNavOpen] = useState(readNavOpen);
+  const path = window.location.pathname.replace(/\/$/, '');
+  const slug = path.match(/^\/projects\/([^/]+)$/)?.[1];
+  const project = projects.find((p) => p.slug === slug);
+  // An unknown /projects/<slug> falls back to the project list.
+  const Page = slug ? ProjectsPage : pages[path];
 
   useEffect(() => {
     try {
@@ -36,18 +54,16 @@ export default function App() {
     <div className="min-h-screen lg:flex">
       <Nav open={navOpen} onToggle={() => setNavOpen((o) => !o)} />
       <div className="min-w-0 flex-1">
-        <main className="mx-auto max-w-3xl space-y-14 px-4 pt-8 sm:px-8 lg:pt-10">
+        {project ? <ProjectPage project={project} /> : Page ? <Page /> : <main className="portfolio-frame space-y-14">
           <Hero />
           <Stats />
           <Experience />
           <Projects />
+          <SampleEditVideos />
           <Stack />
           <GitHub />
-          <Socials />
-          <Journey />
-          <Contact />
-        </main>
-        <Footer />
+        </main>}
+        {!Page && <Footer />}
       </div>
     </div>
   );

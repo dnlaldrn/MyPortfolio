@@ -6,7 +6,7 @@ import { toWeeks, type ContributionDay } from '../lib';
 // Public, CORS-enabled mirror of the GitHub contribution calendar (no token needed).
 const API = `https://github-contributions-api.jogruber.de/v4/${github.username}?y=last`;
 
-const shades = ['bg-stone-200/70', 'bg-[#c7d0f7]', 'bg-[#8fa1ee]', 'bg-[#4e68e0]', 'bg-accent-dark'];
+const shades = ['bg-neutral-200/70', 'bg-neutral-300', 'bg-neutral-400', 'bg-neutral-600', 'bg-black'];
 
 type State =
   | { status: 'loading' }
@@ -44,11 +44,11 @@ export default function GitHub() {
         </a>
       }
     >
-      <div className="flex flex-col gap-3.5 rounded-2xl border border-stone-200 bg-white px-6 py-5">
-        <p className="text-[15px] text-stone-700" aria-live="polite">
+      <div className="flex flex-col gap-3.5 rounded-2xl bg-neutral-50 px-6 py-5">
+        <p className="text-[15px] text-neutral-700" aria-live="polite">
           {state.status === 'ready' && (
             <>
-              <span className="font-bold text-stone-900">{state.total.toLocaleString()} contributions</span> in the last year
+              <span className="font-bold text-neutral-900">{state.total.toLocaleString()} contributions</span> in the last year
             </>
           )}
           {state.status === 'loading' && 'Loading contributions…'}
@@ -56,7 +56,7 @@ export default function GitHub() {
         </p>
         <div className="overflow-x-auto">
           <div className="w-max">
-            <div className="relative mb-1.5 h-4 text-[11px] text-stone-600" aria-hidden="true">
+            <div className="relative mb-1.5 h-4 text-[11px] text-neutral-600" aria-hidden="true">
               {months.map((m) => (
                 <span key={`${m.col}-${m.label}`} className="absolute" style={{ left: m.col * 13 }}>
                   {m.label}
@@ -82,7 +82,7 @@ export default function GitHub() {
             </div>
           </div>
         </div>
-        <div className="flex items-center justify-end gap-1 text-[11px] text-stone-600" aria-hidden="true">
+        <div className="flex items-center justify-end gap-1 text-[11px] text-neutral-600" aria-hidden="true">
           <span className="mr-1">Less</span>
           {shades.map((s) => (
             <span key={s} className={`size-2.5 rounded-[2px] ${s}`} />
