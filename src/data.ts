@@ -270,6 +270,14 @@ export const journey: JourneyItem[] = [
     image: '/images/Gallery/e5993daf-4b56-4fa0-97dc-2d91b7278604.jpg',
     alt: 'Close-up of a wristwatch while seated outdoors',
   },
+  {
+    image: '/images/Gallery/350586cd-ea01-44be-831d-4a9e91daadf1.jpg',
+    alt: 'Side-profile mirror selfie with a silver wristwatch',
+  },
+  {
+    image: '/images/Gallery/b67d09c2-903b-4c3f-9fd3-e117ace01ab6.jpg',
+    alt: 'Mirror selfie in a black T-shirt in front of a gray door',
+  },
 ];
 
 export const github = {
