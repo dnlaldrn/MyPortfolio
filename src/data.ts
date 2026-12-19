@@ -14,28 +14,36 @@ export const profile = {
   startedCoding: 2024,
 };
 
-export type Social = { name: string; icon: string; url: string; handle: string; followers: string };
+export type Social = { name: string; icon: string; url: string; handle: string; followers: string};
 export const socials: Social[] = [
   {
     name: 'LinkedIn',
-    icon: '/images/linkedin.png',
+    icon: '/images/socials/linkedin.svg',
     url: 'https://www.linkedin.com/in/daniel-aldreen-manjares-85749933a/',
     handle: 'Daniel Aldreen Manjares',
-    followers: '500+', // MOCK
+    followers: '54', // MOCK,
+
   },
   {
     name: 'TikTok',
-    icon: '/images/tik-tok.png',
+    icon: '/images/socials/tiktok.svg',
     url: 'https://www.tiktok.com/@danielmanjares_on_ig',
     handle: '@danielmanjares_on_ig',
-    followers: '1.2k', // MOCK
+    followers: '189', // MOCK
   },
   {
     name: 'GitHub',
-    icon: '/images/github.png',
+    icon: '/images/socials/github.svg',
     url: 'https://github.com/dnlaldrn',
     handle: '@dnlaldrn',
-    followers: '40', // MOCK
+    followers: '4', // MOCK
+  },
+  {
+    name: 'Facebook',
+    icon: '/images/socials/facebook.svg',
+    url: 'https://www.facebook.com/danielaldreen.manjaresii', // MOCK: replace with the profile URL.
+    handle: 'danielaldreen.manjaresii', // MOCK
+    followers: '1.5k', // MOCK
   },
 ];
 
@@ -51,14 +59,15 @@ export const promos: Promo[] = [
   }, // MOCK
 ];
 
-// Pinned under the stats row. Replace the [bracketed] placeholders before deploying.
+// Pinned under the stats row and listed in Projects.
 export const startup = {
-  name: 'LARP Studios',
-  logo: '', // Set to a public image path when the studio logo is available.
-  description: 'For the developers who want to understand the project structure in a limited time', // TODO
-  role: 'Founder and CEO', // TODO
-  since: '2026', // TODO
-  url: 'https://larp-studios.vercel.app/' // TODO: link to the studio's site; the card is not clickable while this is empty
+  name: 'Larp Studios',
+  logo: '/images/projects/larp-studios.png',
+  description:
+    'A desktop app that maps public GitHub repositories, explains individual files and turns a project into a timed team pitch with sources.',
+  role: 'Founder and CEO',
+  since: '2026',
+  url: 'https://larp-studios.vercel.app/',
 };
 
 export type Job = { role: string; org: string; url?: string; period: string; bullets: string[] };
@@ -77,10 +86,10 @@ export const experience: Job[] = [
   {
     role: 'BS-Computer Science',
     org: 'Batangas State University - TNEU',
-    period: '2024',
+    period: '2024 - Present',
     bullets: [
       'Coursework in data structures, algorithms and web development', // MOCK
-      'Built SDO-Website and GreenQuest as student projects', // MOCK
+      'Built the SDO Alangilan website and GreenQuest',
       'Active in three student tech organizations', // MOCK
     ],
   },
@@ -101,101 +110,117 @@ export const organizations: string[] = [
   'ASTRA Developers',
 ];
 
-export type Project = { name: string; description: string; tag: string; url?: string; mark?: string; logo?: string; slug?: string; stack?: string[] };
-export const clientProjects: Project[] = [
-  {
-    name: 'Clinic Booking Site',
-    description: 'Appointment booking site for a local clinic.',
-    tag: 'Healthcare',
-  }, // MOCK
-  {
-    name: 'Resort Landing Page',
-    description: 'Landing page and inquiry form for a beach resort.',
-    tag: 'Hospitality',
-  }, // MOCK
-];
-// Colours for the drawn preview screens on a project's page.
-export type Palette = { accent: string; soft: string; ink: string; muted: string; bg: string };
+type ProjectPreview = { src: string; alt: string };
 
-// Each project has a page at /projects/<slug>. group picks its filter on /projects.
-export type ProjectDetail = Project & {
+export type ProjectDetail = {
+  name: string;
   slug: string;
   group: 'personal' | 'hackathon' | 'startup';
   category: string;
+  logo: string;
+  description: string;
+  tag: string;
+  url: string;
   audience: string;
-  pricing: 'Free' | 'Paid' | 'N/A';
+  pricing: string;
   stack: string[];
-  palette: Palette;
-  screens: [string, string, string]; // names of the three preview screens
+  previews: [ProjectPreview, ...ProjectPreview[]];
 };
 
 export const projects: ProjectDetail[] = [
   {
-    name: 'SDO-Website',
+    name: 'SDO Alangilan',
     slug: 'sdo-website',
     group: 'personal',
     category: 'Personal project',
-    mark: 'SDO',
-    logo: '/images/projects/sdo-placeholder.svg', // Mock logo; replace with final branding.
+    logo: '/images/projects/sdo.jpg',
     description:
-      'A school platform prototype that puts resources, announcements and key info in one place.',
+      'The Sustainable Development Office website for Batangas State University’s Alangilan campus. Visitors can explore the 17 UN Sustainable Development Goals on a 3D globe, find campus programs and contact the office.',
     tag: 'Live',
     url: 'https://sdo-alangilan.vercel.app',
-    audience: 'Students, teachers and school staff who need resources and announcements in one place.', // MOCK
+    audience: 'Students, faculty and community partners at BatStateU Alangilan.',
     pricing: 'Free',
-    stack: ['React', 'Tailwind CSS', 'Supabase', 'Vercel'], // MOCK
-    palette: { accent: '#2948D6', soft: '#EEF1FD', ink: '#171717', muted: '#e5e5e5', bg: '#ffffff' },
-    screens: ['home page', 'resources page', 'announcement page'],
+    stack: ['React', 'Tailwind CSS', 'Three.js', 'Supabase', 'EmailJS', 'Vercel'],
+    previews: [
+      { src: '/images/projects/sdo-home.webp', alt: 'SDO Alangilan homepage featuring a campus gardening event' },
+      { src: '/images/projects/sdo-goals.webp', alt: 'Interactive globe with the 17 UN Sustainable Development Goals' },
+      { src: '/images/projects/sdo-programs.webp', alt: 'Featured campus programs for energy, education and waste management' },
+    ],
   },
   {
     name: 'GreenQuest',
     slug: 'greenquest',
     group: 'personal',
     category: 'Personal project',
-    mark: 'GQ',
-    logo: '/images/projects/greenquest-placeholder.svg', // Mock logo.
+    logo: '/images/projects/greenquest.svg',
     description:
-      'Upload eco-friendly actions, let AI verify them, earn points and redeem real rewards.',
+      'Students upload short videos of activities like recycling or planting trees. Verified submissions earn Green Points that students can redeem for rewards.',
     tag: 'Beta',
     url: 'https://greenquest-ph.vercel.app/',
-    audience: 'People who want to be rewarded for eco-friendly actions like planting trees, cleaning beaches and recycling.', // MOCK
+    audience: 'Students taking part in sustainability challenges and faculty tracking their progress.',
     pricing: 'Free',
-    stack: ['React', 'TypeScript', 'Supabase', 'Vercel'], // MOCK
-    palette: { accent: '#187943', soft: '#ECFDF3', ink: '#171717', muted: '#e5e5e5', bg: '#ffffff' },
-    screens: ['home page', 'actions feed', 'reward page'],
+    stack: ['React', 'Tailwind CSS', 'Three.js', 'Supabase', 'Vercel'],
+    previews: [
+      { src: '/images/projects/greenquest-home.webp', alt: 'GreenQuest homepage with a video upload button and impact statistics' },
+      { src: '/images/projects/greenquest-rewards.webp', alt: 'Steps from uploading a video to redeeming Green Points' },
+      { src: '/images/projects/greenquest-leaderboard.webp', alt: 'GreenQuest monthly leaderboard with completed quests and points' },
+    ],
   },
   {
-    name: 'Stanza',
-    slug: 'stanza',
+    name: 'Shiftly PH',
+    slug: 'shiftly',
     group: 'personal',
     category: 'Personal project',
-    mark: 'St',
-    logo: '/images/projects/stanza-placeholder.svg', // Mock logo.
-    description: 'A web-based dorm listing app for Batangas City, in progress.',
-    tag: 'Soon',
-    audience: 'Students looking for a dorm in Batangas City.', // MOCK
-    pricing: 'N/A',
-    stack: ['React', 'Tailwind CSS', 'Supabase'], // MOCK
-    palette: { accent: '#665347', soft: '#F5F2EE', ink: '#171717', muted: '#e7e2dc', bg: '#ffffff' },
-    screens: ['home page', 'dorm listings', 'dorm page'],
+    logo: '/images/projects/shiftly.svg',
+    description:
+      'Hourly workers log shifts and see their estimated gross pay for each half of the month. Shiftly accounts for overtime, night differentials and Philippine holidays.',
+    tag: 'Live',
+    url: 'https://shiftly-ph.vercel.app/',
+    audience: 'Hourly employees in the Philippines who want to check their pay before payday.',
+    pricing: 'Free',
+    stack: ['React', 'TypeScript', 'Three.js', 'Supabase', 'Vercel'],
+    previews: [
+      { src: '/images/projects/shiftly-home.webp', alt: 'Shiftly PH landing page with an overview of shift logging and pay estimates' },
+    ],
   },
   {
     name: startup.name,
     slug: 'larp-studios',
     group: 'startup',
-    category: `Startup · ${startup.role} since ${startup.since}`,
-    mark: 'LARP',
+    category: 'Startup',
+    logo: startup.logo,
     description: startup.description,
-    tag: 'Founder',
+    tag: 'Live',
     url: startup.url,
-    audience: "Developers who need to understand a project's structure in a limited time.", // MOCK
-    pricing: 'Paid',
-    stack: ['React', 'TypeScript', 'Node.js', 'Vercel'], // MOCK
-    palette: { accent: '#fafafa', soft: '#262626', ink: '#f5f5f5', muted: '#333333', bg: '#111111' },
-    screens: ['home page', 'repository list', 'file explanation'],
+    audience: 'Developers exploring unfamiliar code and teams preparing a project pitch.',
+    pricing: '₱199 one-time payment for Basic, or ₱99 for early supporters. AI usage is separate.',
+    stack: ['Electron', 'React', 'TypeScript', 'Node.js', 'Supabase', 'Vercel'],
+    previews: [
+      { src: '/images/projects/larp-home.webp', alt: 'Larp Studios homepage introducing its desktop tools for Windows and macOS' },
+      { src: '/images/projects/larp-learn.webp', alt: 'LarpNLearn repository map with a file tree and source references' },
+      { src: '/images/projects/larp-pitch.webp', alt: 'LarpNPitch team script with speaker timings and supporting sources' },
+    ],
+  },
+  {
+    name: 'ClipPass',
+    slug: 'clippass',
+    group: 'hackathon',
+    category: 'Hackathon entry',
+    logo: '/images/projects/clippass.svg',
+    description:
+      'An AI agent picks music, footage and sound effects for a reel from a script and budget. The demo pays each artist per use on Stellar Testnet and links each license to its transaction.',
+    tag: 'Finalist',
+    url: 'https://clippass.vercel.app/',
+    audience: 'Short-form video creators who want to license media for individual reels.',
+    pricing: 'Testnet demo with a 1 XLM project fee plus per-asset licenses. No real funds are spent.',
+    stack: ['React', 'TypeScript', 'Node.js', 'Express', 'Stellar', 'Vercel'],
+    previews: [
+      { src: '/images/projects/clippass-home.webp', alt: 'ClipPass reel composer with script, mood and budget controls' },
+      { src: '/images/projects/clippass-audio.webp', alt: 'Midnight Market audio waveform with sound effects and footage tracks' },
+      { src: '/images/projects/clippass-sample.webp', alt: 'Sample reel showing three artists and their Stellar Testnet license receipts' },
+    ],
   },
 ];
-export const personalProjects = projects.filter((p) => p.group === 'personal');
 
 // Logos for names used in a project's stack. Simple Icons (CC0), simpleicons.org.
 export const techLogos: Record<string, string> = {
@@ -240,8 +265,9 @@ export const sampleEditVideos: SampleEditVideo[] = [
 
 export const stack: Record<string, string[]> = {
   Frontend: ['HTML', 'CSS', 'JavaScript', 'React', 'TypeScript', 'Angular', 'Tailwind CSS'],
-  Backend: ['Node.js', 'Supabase', 'MySQL'],
+  Backend: ['Node.js', 'Supabase', 'MySQL', 'Render', 'Cloudflare R2'],
   Tools: ['Git', 'GitHub', 'Prettier', 'Vercel', 'Figma'],
+  'AI tools': ['Claude Code', 'Codex', 'Antigravity', 'Claude Design'],
 };
 
 // Add one line per achievement. The section shows a placeholder while this is empty.

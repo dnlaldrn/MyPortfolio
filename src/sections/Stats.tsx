@@ -1,9 +1,9 @@
-import Section from '../components/Section';
-import { organizations, personalProjects, profile, startup } from '../data';
+import Section, { ArrowUpRight } from '../components/Section';
+import { organizations, projects, profile, startup } from '../data';
 import { yearsSince } from '../lib';
 
 const stats = [
-  { value: String(personalProjects.length), label: 'Projects' },
+  { value: String(projects.length), label: 'Projects' },
   { value: String(organizations.length), label: 'Organizations' },
   { value: `${yearsSince(profile.startedCoding)}+ yrs`, label: 'Coding' },
 ];
@@ -13,29 +13,21 @@ function StartupCard() {
     <>
       <div aria-hidden="true" className="grid size-14 shrink-0 place-items-center rounded-xl bg-neutral-800 text-xs font-bold tracking-wide text-white">
         {startup.logo ? (
-          <img src={startup.logo} alt="" className="size-14 rounded-xl object-contain" />
+          <img src={startup.logo} alt="" className="size-14 rounded-xl bg-white object-contain p-1" />
         ) : (
           'LARP'
         )}
       </div>
       <div className="flex min-w-0 flex-[1_1_320px] flex-col gap-2">
-        <span className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-[0.08em] text-neutral-300 uppercase">
-          <svg className="size-[13px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <path d="M12 17v5" />
-            <path d="M9 10.8V4h6v6.8l3 3.2v2H6v-2z" />
-          </svg>
-          Pinned · Startup
-        </span>
         <h2 className="text-2xl font-bold tracking-tight text-white">{startup.name}</h2>
         <p className="text-[15px] leading-relaxed text-neutral-300">{startup.description}</p>
         <p className="text-[13px] text-neutral-400">
-          {startup.role} · {startup.since} – Present
+          Startup · {startup.role} · {startup.since} – Present
         </p>
       </div>
       {startup.url && (
         <span className="inline-flex items-center gap-1.5 self-center text-sm font-semibold text-white">
-          Visit
-          <img src="/images/social-link-logo.svg" alt="" className="size-4 invert" />
+          Visit site <ArrowUpRight />
         </span>
       )}
     </>

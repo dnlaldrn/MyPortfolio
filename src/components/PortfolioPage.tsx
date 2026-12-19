@@ -20,7 +20,7 @@ export function BackLink({ href, children }: { href: string; children: ReactNode
 
 export default function PortfolioPage({ title, back = '/', description, children }: Props) {
   return (
-    <main className="portfolio-frame pb-16">
+    <main className="portfolio-frame">
       <header className="mb-10">
         <BackLink href={back}>Back to portfolio</BackLink>
         <h1 className="mt-6 text-[clamp(2rem,3.2vw,2.5rem)] leading-none font-bold tracking-[-0.04em]">{title}</h1>

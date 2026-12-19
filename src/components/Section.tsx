@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 
-// Shared card look for social links and promos.
+// Shared card look for social links, promos, projects and videos.
 export const card =
   'block rounded-2xl border border-neutral-200 bg-white transition hover:-translate-y-0.5 hover:border-neutral-400 motion-reduce:transition-none motion-reduce:hover:translate-y-0';
 
@@ -18,6 +18,18 @@ export function ArrowUpRight() {
     </svg>
   );
 }
+
+// For links that stay on this site; ArrowUpRight marks links that open elsewhere.
+export function ArrowRight({ className = 'size-3.5' }: { className?: string }) {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" className={className}>
+      <path d="M3 8h10M9 4l4 4-4 4" />
+    </svg>
+  );
+}
+
+// The link beside a section title ("View all projects").
+export const sectionLink = 'inline-flex items-center gap-1 text-[13px] font-semibold underline-offset-4 hover:underline';
 
 export function ExpandIcon() {
   return (

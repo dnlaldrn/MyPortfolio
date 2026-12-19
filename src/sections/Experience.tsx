@@ -1,4 +1,4 @@
-import Section, { ArrowUpRight } from '../components/Section';
+import Section, { ArrowRight, sectionLink } from '../components/Section';
 import { experience } from '../data';
 
 export default function Experience() {
@@ -8,8 +8,8 @@ export default function Experience() {
       title="Experience"
       delay={160}
       aside={
-        <a href="/experience" className="inline-flex items-center gap-1 text-[13px] font-semibold text-accent underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
-          Full experience <ArrowUpRight />
+        <a href="/experience" className={sectionLink}>
+          Full experience <ArrowRight />
         </a>
       }
     >

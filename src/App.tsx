@@ -63,7 +63,7 @@ export default function App() {
           <Stack />
           <GitHub />
         </main>}
-        {!Page && <Footer />}
+        <Footer />
       </div>
     </div>
   );

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import Section from '../components/Section';
+import Section, { ArrowUpRight, sectionLink } from '../components/Section';
 import { github } from '../data';
 import { toWeeks, type ContributionDay } from '../lib';
 
@@ -39,8 +39,8 @@ export default function GitHub() {
       title="GitHub contributions"
       delay={400}
       aside={
-        <a href={github.url} target="_blank" rel="noopener noreferrer" className="text-[13px] font-semibold text-accent hover:text-accent-dark">
-          @{github.username} on GitHub ↗
+        <a href={github.url} target="_blank" rel="noopener noreferrer" className={sectionLink}>
+          @{github.username} on GitHub <ArrowUpRight />
         </a>
       }
     >

@@ -3,7 +3,8 @@ import PortfolioPage from '../components/PortfolioPage';
 import ProjectCard from '../components/ProjectCard';
 import { projects, type ProjectDetail } from '../data';
 
-const filters: { group: ProjectDetail['group']; label: string; empty: string }[] = [
+const filters: { group: ProjectDetail['group'] | 'all'; label: string; empty: string }[] = [
+  { group: 'all', label: 'All', empty: 'No projects yet.' },
   { group: 'personal', label: 'Personal', empty: 'No personal projects yet.' },
   { group: 'hackathon', label: 'Hackathon entry', empty: 'No hackathon entries yet.' },
   { group: 'startup', label: 'Startup', empty: 'No startup projects yet.' },
@@ -11,7 +12,7 @@ const filters: { group: ProjectDetail['group']; label: string; empty: string }[]
 
 export default function ProjectsPage() {
   const [active, setActive] = useState(filters[0]);
-  const shown = projects.filter((p) => p.group === active.group);
+  const shown = projects.filter((p) => active.group === 'all' || p.group === active.group);
 
   return (
     <PortfolioPage title="All projects" back="/#projects" description="Projects I have created and worked on.">

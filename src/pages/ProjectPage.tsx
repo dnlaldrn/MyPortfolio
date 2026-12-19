@@ -1,35 +1,25 @@
 import type { ReactNode } from 'react';
 import { BackLink } from '../components/PortfolioPage';
-import PreviewMock from '../components/PreviewMock';
 import { badgeClass, ProjectLogo } from '../components/ProjectCard';
 import { ArrowUpRight, sectionLabel } from '../components/Section';
 import { techLogos, type ProjectDetail } from '../data';
 
 export default function ProjectPage({ project }: { project: ProjectDetail }) {
-  const [home, list, detail] = project.screens;
-  const mock = (variant: 'home' | 'list' | 'detail', screen: string, className?: string) => (
-    <PreviewMock variant={variant} palette={project.palette} label={`${project.name} ${screen} (mock)`} className={className} />
-  );
-
   const rows: [string, ReactNode][] = [
     ['Target audience', project.audience],
     ['Pricing', project.pricing],
     [
       'Website',
-      project.url ? (
-        <a href={project.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 font-semibold underline underline-offset-4 [overflow-wrap:anywhere]">
-          {project.url.replace(/^https?:\/\//, '').replace(/\/$/, '')} <ArrowUpRight />
-        </a>
-      ) : (
-        'Not live yet'
-      ),
+      <a href={project.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 font-semibold underline underline-offset-4 [overflow-wrap:anywhere]">
+        {new URL(project.url).hostname} <ArrowUpRight />
+      </a>,
     ],
     [
       'Tech stack',
       <span className="flex flex-wrap gap-2">
         {project.stack.map((tech) => (
           <span key={tech} className="inline-flex items-center gap-2 rounded-lg border border-neutral-200 bg-white px-2.5 py-1.5 text-[13px]">
-            <img src={techLogos[tech]} alt="" className="size-4" />
+            {techLogos[tech] && <img src={techLogos[tech]} alt="" className="size-4" />}
             {tech}
           </span>
         ))}
@@ -38,7 +28,7 @@ export default function ProjectPage({ project }: { project: ProjectDetail }) {
   ];
 
   return (
-    <main className="portfolio-frame pb-16">
+    <main className="portfolio-frame">
       <header className="mb-8">
         <BackLink href="/projects">Back to all projects</BackLink>
         <div className="mt-6 flex flex-wrap items-center gap-5">
@@ -57,10 +47,19 @@ export default function ProjectPage({ project }: { project: ProjectDetail }) {
       <section aria-labelledby="preview-title" className="mb-10">
         <h2 id="preview-title" className={`mb-3 ${sectionLabel}`}>Preview</h2>
         <hr className="mb-5 border-neutral-200" />
-        <div className="grid grid-cols-2 gap-4">
-          {mock('home', home, 'col-span-2')}
-          {mock('list', list)}
-          {mock('detail', detail)}
+        <div className="grid gap-4 sm:grid-cols-2">
+          {project.previews.map(({ src, alt }, index) => (
+            <a
+              key={src}
+              href={src}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Open full-size screenshot of ${alt}`}
+              className="cursor-zoom-in overflow-hidden rounded-xl border border-neutral-200 first:col-span-full"
+            >
+              <img src={src} alt={alt} width={1440} height={900} loading={index ? 'lazy' : 'eager'} className="w-full" />
+            </a>
+          ))}
         </div>
       </section>
 

@@ -1,5 +1,6 @@
-import { useCallback, useState } from 'react';
-import Section, { ArrowUpRight, expandButton, ExpandIcon } from '../components/Section';
+import { useState } from 'react';
+import Section, { ArrowRight, ArrowUpRight, card, expandButton, ExpandIcon, sectionLink } from '../components/Section';
+import { mediaZoom } from '../components/ProjectCard';
 import { sampleEditVideos, type SampleEditVideo } from '../data';
 
 function FilmIcon() {
@@ -20,82 +21,36 @@ function FilmIcon() {
   );
 }
 
-export function VideoCard({ video, showcase = false }: { video: SampleEditVideo; showcase?: boolean }) {
-  const [active, setActive] = useState(false);
-  const [failed, setFailed] = useState(false);
-  const focusPlayer = useCallback((player: HTMLVideoElement | null) => player?.focus(), []);
-
+// The whole card opens the video in a new tab (the files are hosted on Google Drive).
+export function VideoCard({ video }: { video: SampleEditVideo }) {
   return (
-    <article className={showcase ? "min-w-0" : "flex flex-col overflow-hidden rounded-2xl bg-neutral-50 sm:flex-row"}>
-      <div className={`relative aspect-video w-full shrink-0 overflow-hidden rounded-2xl bg-black ${showcase ? "" : "sm:w-2/5"}`}>
-        {active ? <img
-          src={video.thumbnail}
-          className="absolute inset-0 size-full object-contain focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-white"
-          onError={() => setFailed(true)}
-       
-        /> : showcase ? (
-          <a
-            href={video.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={`Open ${video.title}`}
-            className="group absolute inset-0 grid size-full cursor-pointer place-items-center bg-black focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-white"
-          >
-            {video.thumbnail && (
-              <img src={video.thumbnail} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-contain" />
-            )}
-            <span aria-hidden="true" className="relative grid size-12 place-items-center rounded-full bg-white text-black motion-safe:transition-transform motion-safe:group-hover:scale-110">
-              <svg className="ml-0.5 size-5" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M8 5v14l11-7z" />
-              </svg>
-            </span>
-          </a>
-        ) : (
-          <button
-            type="button"
-            onClick={() => setActive(true)}
-            aria-label={`Play ${video.title}`}
-            className="group absolute inset-0 grid size-full cursor-pointer place-items-center bg-black focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-white"
-          >
-            {video.thumbnail && (
-              <img
-                src={video.thumbnail}
-                alt=""
-                loading="lazy"
-                className="absolute inset-0 h-full w-full object-contain"
-              />
-            )}
-            <span aria-hidden="true" className="relative grid size-12 place-items-center rounded-full bg-white text-black motion-safe:transition-transform motion-safe:group-hover:scale-110">
-              <svg className="ml-0.5 size-5" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M8 5v14l11-7z" />
-              </svg>
-            </span>
-          </button>
+    <a
+      href={video.url}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={`Watch ${video.title} (opens in a new tab)`}
+      className={`${card} group flex flex-col overflow-hidden`}
+    >
+      <div className="relative grid aspect-video place-items-center overflow-hidden border-b border-neutral-200 bg-black">
+        {video.thumbnail && (
+          <img src={video.thumbnail} alt="" loading="lazy" className={`absolute inset-0 size-full object-contain ${mediaZoom}`} />
         )}
+        <span aria-hidden="true" className="relative grid size-12 place-items-center rounded-full bg-white text-black shadow-[0_4px_16px_rgb(0_0_0/0.3)] motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-out motion-safe:group-hover:scale-110">
+          <svg className="ml-0.5 size-5" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M8 5v14l11-7z" />
+          </svg>
+        </span>
       </div>
-      <div className={showcase ? "flex flex-wrap items-baseline justify-between gap-x-4 pt-3" : "flex min-w-0 flex-1 flex-col items-start justify-center gap-1.5 p-4 [overflow-wrap:anywhere] sm:p-5"}>
-        <h3 className={`${showcase ? "text-xl" : "text-base"} font-semibold tracking-tight`}>{video.title}</h3>
-        {video.description && (
-          <p className="text-[13px] leading-relaxed text-neutral-600">{video.description}</p>
-        )}
-        {failed && (
-          <p role="status" className="text-[13px] leading-relaxed text-neutral-600">
-            This video couldn’t play here. Try opening it directly below.
-          </p>
-        )}
-        {!showcase && (
-          <a
-            href={video.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={`Open ${video.title} in a new tab`}
-            className="inline-flex self-end py-2 items-center gap-1 text-[13px] font-semibold underline-offset-4 hover:underline"
-          >
-            Open video <ArrowUpRight />
-          </a>
-        )}
+      <div className="flex flex-1 items-start justify-between gap-3 p-4 sm:px-5">
+        <div className="min-w-0 [overflow-wrap:anywhere]">
+          <h3 className="text-base font-semibold tracking-tight">{video.title}</h3>
+          {video.description && <p className="mt-1 text-[13px] leading-relaxed text-neutral-600">{video.description}</p>}
+        </div>
+        <span aria-hidden="true" className="inline-flex shrink-0 items-center gap-1 pt-0.5 text-[13px] font-semibold text-neutral-600 group-hover:text-black">
+          Watch <ArrowUpRight />
+        </span>
       </div>
-    </article>
+    </a>
   );
 }
 
@@ -110,14 +65,14 @@ export default function SampleEditVideos() {
       title="Sample Edit Videos"
       delay={280}
       aside={
-        <a href="/videos" className="inline-flex items-center gap-1 text-[13px] font-semibold underline-offset-4 hover:underline">
-          View all videos <ArrowUpRight />
+        <a href="/videos" className={sectionLink}>
+          View all videos <ArrowRight />
         </a>
       }
     >
       {sampleEditVideos.length > 0 ? (
         <>
-          <div id="sample-edit-videos-list" className="space-y-3">
+          <div id="sample-edit-videos-list" className="grid gap-4 sm:grid-cols-2">
             {visibleVideos.map((video) => (
               <VideoCard key={video.url} video={video} />
             ))}
